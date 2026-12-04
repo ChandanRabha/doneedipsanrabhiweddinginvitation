@@ -229,28 +229,32 @@ address{font-style:normal;margin:.45rem 0 .65rem}
   border:1px solid var(--rule);
 }
 .envelope-seal{
-  display:grid;
-  place-items:center;
   left:50%;
   top:50%;
   z-index:4;
   translate:-50% -50%;
-  width:clamp(3.2rem,12vw,4.1rem);
+  width:clamp(4rem,18vw,5.15rem);
   aspect-ratio:1;
-  border:4px double #a87b51;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 24%,#fff9eb,#e7dac4);
-  box-shadow:0 2px 7px #31211940;
-  color:#784625;
-  font:clamp(1.9rem,7vw,2.6rem)/1 var(--script);
+  border:1px solid #8f6229;
+  border-radius:48% 53% 48% 52% / 52% 46% 55% 48%;
+  background:radial-gradient(circle at 35% 24%,#f4d992,#cd9b47 69%,#a87330);
+  box-shadow:0 4px 10px #4f301466,inset 0 1px 2px #fff0ba,inset 0 -2px 3px #77471366;
 }
-.envelope-seal span{grid-area:1/1}
-.envelope-seal span:first-child{translate:-20% -8%}
-.envelope-seal span:last-child{translate:23% 15%}
+.envelope-seal::before{
+  content:"";
+  position:absolute;
+  inset:10%;
+  border:3px double #976526;
+  border-radius:50%;
+  background:
+    url("wedding-rings.svg") center / 86% auto no-repeat,
+    radial-gradient(circle at 45% 35%,#fff2cd,#e5bb69);
+}
+.stage:has(.envelope-trigger:is(:hover,:focus-visible)) .envelope-seal{filter:brightness(1.1)}
 .envelope-trigger{
   z-index:5;
   display:grid;
-  align-items:end;
+  align-items:start;
   justify-items:center;
   padding:0;
   border:0;
@@ -259,9 +263,18 @@ address{font-style:normal;margin:.45rem 0 .65rem}
   font-weight:700;
   cursor:pointer;
 }
-.envelope-trigger span{transform:translateY(calc(100% + .7rem))}
+.envelope-trigger span{
+  position:absolute;
+  top:calc(50% + clamp(2rem,9vw,2.575rem) + .75rem);
+  padding:.4rem 1rem;
+  border:1px solid #d1ad66;
+  border-radius:999px;
+  background:#492f1c;
+  font-size:.85rem;
+}
+.envelope-trigger:is(:hover,:focus-visible) span{background:#624220}
 .stage.sealed,.stage.unfolding{overflow-x:clip}
-.stage.sealed{min-height:max(100svh,calc(var(--envelope-top) + var(--envelope-width) * 1.5 + 2.5rem))}
+.stage.sealed{min-height:max(100svh,calc(var(--envelope-top) + var(--envelope-width) * 1.5 + 1rem))}
 .sealed .envelope,.unfolding .envelope{display:block}
 .sealed .invitation{transform:translateY(calc(var(--envelope-top) - var(--stage-padding) + 1rem)) scale(.64)}
 .cover-scripture{width:min(100%,25rem)}

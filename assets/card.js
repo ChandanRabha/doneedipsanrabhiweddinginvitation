@@ -6,6 +6,7 @@ const heading = document.querySelector('#full-names');
 const music = document.querySelector('#invitation-music');
 const audioToggle = document.querySelector('#audio-toggle');
 const audioIcon = audioToggle.firstElementChild;
+let resumeMusicOnReturn = false;
 
 function updateAudioToggle() {
   const audible = !music.paused && !music.muted;
@@ -16,8 +17,30 @@ function updateAudioToggle() {
 }
 
 function startMusic() {
+  if (document.hidden || !document.hasFocus()) return;
   music.play().catch(updateAudioToggle);
 }
+
+function pauseBackgroundMusic() {
+  if (music.paused) return;
+  resumeMusicOnReturn = true;
+  music.pause();
+}
+
+function syncMusicWithPage() {
+  if (document.hidden || !document.hasFocus()) {
+    pauseBackgroundMusic();
+  } else if (resumeMusicOnReturn) {
+    resumeMusicOnReturn = false;
+    startMusic();
+  }
+}
+
+window.addEventListener('blur', pauseBackgroundMusic);
+window.addEventListener('focus', syncMusicWithPage);
+window.addEventListener('pagehide', pauseBackgroundMusic);
+window.addEventListener('pageshow', syncMusicWithPage);
+document.addEventListener('visibilitychange', syncMusicWithPage);
 
 for (const event of ['play', 'pause', 'volumechange', 'error']) {
   music.addEventListener(event, updateAudioToggle);
