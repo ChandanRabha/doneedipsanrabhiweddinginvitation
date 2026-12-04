@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#82500d"/>
+      <stop offset=".25" stop-color="#edc66b"/>
+      <stop offset=".45" stop-color="#fff0b5"/>
+      <stop offset=".67" stop-color="#bb8429"/>
+      <stop offset="1" stop-color="#865211"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#9a671e"/>
+      <stop offset=".48" stop-color="#fff1b5"/>
+      <stop offset="1" stop-color="#ac7524"/>
+    </linearGradient>
+    <g id="band">
+      <ellipse cy="3" rx="26" ry="15" fill="none" stroke="#79501a" stroke-width="10"/>
+      <ellipse cy="2.5" rx="26" ry="15" fill="none" stroke="url(#gold)" stroke-width="8.5"/>
+      <ellipse rx="26" ry="15" fill="none" stroke="#a47124" stroke-width="6.5"/>
+      <ellipse rx="26" ry="15" fill="none" stroke="url(#edge)" stroke-width="4.8"/>
+      <path d="M-24-5C-17-17 7-18 19-10" fill="none" stroke="#fff5cd" stroke-linecap="round" stroke-width="1.4"/>
+    </g>
+    <clipPath id="overlap">
+      <path d="M43 34h16v18H43z"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="51" cy="49" rx="35" ry="4" fill="#9e6f1f" opacity=".16"/>
+  <use href="#band" transform="translate(66 29) rotate(26)"/>
+  <use href="#band" transform="translate(34 29) rotate(-27)"/>
+  <g clip-path="url(#overlap)">
+    <use href="#band" transform="translate(66 29) rotate(26)"/>
+  </g>
+</svg>

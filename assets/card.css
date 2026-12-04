@@ -1,13 +1,11 @@
 :root{
   color-scheme:light;
-  --paper:#f7f5ec;
-  --walnut:#261c17;
+  --paper:#fff7e5;
+  --walnut:#322417;
   --script:"Great Vibes",Georgia,serif;
-  --plum:#382537;
-  --wine:#733d55;
-  --rule:#cbb080;
-  --gold-ink:#805618;
-  --gold-light:#ecd49f;
+  --ink:#352719;
+  --rule:#b18a42;
+  --gold-ink:#765016;
   --display:"Playfair Display",Georgia,serif;
   --body:"DM Sans",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.72,.24,1);
@@ -16,8 +14,8 @@
 html{scrollbar-gutter:stable both-edges;background:var(--walnut)}
 body{
   margin:0;
-  background:radial-gradient(ellipse at 50% 30%,#604837,var(--walnut) 78%) fixed;
-  color:var(--plum);
+  background:radial-gradient(ellipse at 50% 26%,#725638,var(--walnut) 80%) fixed;
+  color:var(--ink);
   font:1rem/1.6 var(--body);
 }
 [hidden]{display:none!important}
@@ -25,7 +23,7 @@ h1,h2,h3,p,blockquote{margin:0}
 h1,h2,h3{font:400 1em/1.15 var(--display)}
 h2{font-size:clamp(1.65rem,4vw,2.4rem)}
 h3{font-size:clamp(1.2rem,3vw,1.55rem)}
-a{color:var(--wine)}
+a{color:var(--gold-ink)}
 button{font:inherit}
 :focus-visible{outline:2px solid #aa6945;outline-offset:4px}
 
@@ -46,8 +44,11 @@ button{font:inherit}
   position:relative;
   width:100%;
   max-width:31.4rem;
-  background:var(--paper);
-  border:1px solid #cdaa70;
+  background:
+    radial-gradient(ellipse at top left,#e9c57c55,transparent 45%),
+    radial-gradient(ellipse at bottom right,#e9c57c66,transparent 45%),
+    var(--paper);
+  border:2px solid var(--gold-ink);
   border-radius:3px;
   box-shadow:0 18px 52px #12091266;
   z-index:2;
@@ -56,48 +57,93 @@ button{font:inherit}
 .invitation::before{
   content:"";
   position:absolute;
-  inset:.45rem;
-  border:1px solid var(--rule);
+  inset:.3rem;
+  border:1px solid var(--gold-ink);
   border-radius:1px;
   pointer-events:none;
+}
+.invitation::after,.card-cover::before{
+  content:"";
+  position:absolute;
+  width:clamp(2rem,10vw,4.5rem);
+  aspect-ratio:1;
+  pointer-events:none;
+}
+.card-cover::before{
+  top:.3rem;
+  right:.3rem;
+  border-top:1px solid var(--rule);
+  border-right:1px solid var(--rule);
+  border-top-right-radius:100%;
+}
+.invitation::after{
+  bottom:.3rem;
+  left:.3rem;
+  border-bottom:1px solid var(--rule);
+  border-left:1px solid var(--rule);
+  border-bottom-left-radius:100%;
 }
 .card-cover{
   display:grid;
   min-height:clamp(9rem,42vw,12rem);
   align-content:center;
   justify-items:center;
-  gap:.38rem;
+  gap:.45rem;
   text-align:center;
-  padding:1.5rem .9rem 1rem;
+  padding:1.75rem 1.2rem 1rem;
 }
-.cover-title{color:#332e27;font:clamp(2.25rem,8vw,3.4rem)/1.1 var(--script)}
-.cross{position:relative;display:block;width:3.75rem;height:5rem;color:var(--gold-ink)}
-.cross::before,.cross::after{content:"";position:absolute;background:currentColor}
-.cross::before{inset:0 calc(50% - .25rem)}
-.cross::after{inset:1.5rem 0 auto;height:.5rem}
-.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:var(--wine)}
+.cover-title{color:var(--gold-ink);font:clamp(2rem,8vw,3.4rem)/1.1 var(--script)}
+.cover-title::after{
+  content:"";
+  display:block;
+  margin:.3rem auto 0;
+  width:64%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--rule),transparent);
+}
+.cross{
+  display:block;
+  width:min(100%,13.5rem);
+  aspect-ratio:26/10;
+  background:
+    url("cross-and-sprigs.svg") center / contain no-repeat,
+    radial-gradient(ellipse at center,#e8bd6366,transparent 54%);
+}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:var(--gold-ink)}
 h1{
   max-width:100%;
-  color:#a7720e;
+  color:var(--gold-ink);
   font:clamp(2rem,7vw,3.45rem)/1.24 "Pinyon Script",var(--script);
   -webkit-text-stroke:.25px currentColor;
 }
 h2,h3{color:var(--gold-ink)}
-h1 i{display:block;font:inherit;font-size:.56em;margin:.1em 0}
-.bride-initial{font-family:"Mea Culpa","Pinyon Script",var(--script)}
-.wedding-rings{position:relative;display:block;width:2.9rem;height:1.55rem}
-.wedding-rings::before,.wedding-rings::after{
-  content:"";
-  position:absolute;
-  top:.15rem;
-  width:1.5rem;
-  height:1.15rem;
-  border:3px solid #b18a4c;
-  border-top-color:#ddbb7c;
-  border-radius:50%;
+h1 i{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  color:var(--ink);
+  font:inherit;
+  font-size:.56em;
+  margin:.1em 0;
 }
-.wedding-rings::before{left:.15rem;transform:rotate(-28deg)}
-.wedding-rings::after{right:.15rem;transform:rotate(25deg)}
+h1 i::before,h1 i::after{
+  content:"";
+  width:25%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--rule));
+}
+h1 i::after{transform:scaleX(-1)}
+.bride-initial{font-family:"Mea Culpa","Pinyon Script",var(--script)}
+.wedding-rings{
+  display:block;
+  width:min(80%,18rem);
+  height:2.45rem;
+  background:
+    url("wedding-rings.svg") center / auto 100% no-repeat,
+    linear-gradient(90deg,transparent,var(--rule)) left center / calc(50% - 2.2rem) 1px no-repeat,
+    linear-gradient(90deg,var(--rule),transparent) right center / calc(50% - 2.2rem) 1px no-repeat;
+}
 .invitation-copy{font-family:var(--display)}
 .fold{display:grid;grid-template-rows:1fr}
 .fold-content{min-height:0;overflow:hidden}
@@ -110,8 +156,8 @@ h1 i{display:block;font:inherit;font-size:.56em;margin:.1em 0}
 .portrait-pair figure{
   margin:0;
   padding:3px;
-  border:1px solid #b18a4c;
-  background:var(--gold-light);
+  border:3px double var(--gold-ink);
+  background:#fff3d6;
 }
 .portrait-pair img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 37%}
 .welcome,.celebrations,.family,.closing{margin:0 1.25rem;padding:1.5rem 0;text-align:center;border-top:1px solid var(--rule)}
@@ -123,7 +169,7 @@ blockquote{font:italic 1.12rem/1.45 var(--display);margin:.8rem 0 .35rem}
   align-items:center;
   padding:1rem .65rem;
   border:1px solid var(--rule);
-  background:#f8efdf;
+  background:#f7ebd1;
 }
 .event h2{margin:.24rem 0 .65rem;font-size:clamp(1.25rem,3.4vw,1.65rem)}
 .event time{font-weight:700}
@@ -154,37 +200,34 @@ address{font-style:normal;margin:.45rem 0 .65rem}
   inset:0;
   z-index:1;
   border-radius:3px;
-  background:#dedcd0;
+  background:#e7cd98;
   box-shadow:0 24px 60px #130c08a6,0 2px 8px #130c0860;
 }
 .envelope-leaf{
   inset-inline:0;
   height:50%;
   z-index:3;
-  border:1px solid #fffdf3;
+  border:1px solid var(--gold-ink);
   backface-visibility:hidden;
 }
 .envelope-leaf-top{
   top:0;
   border-radius:3px 3px 0 0;
-  border-bottom-color:#c7c5b9;
-  background:linear-gradient(175deg,#eeede5,#faf9f1 92%,#e6e3d9);
+  background:linear-gradient(175deg,#efdbb0,var(--paper) 90%,#e9cf9a);
   transform-origin:center top;
 }
 .envelope-leaf-bottom{
   bottom:0;
   border-radius:0 0 3px 3px;
-  border-top-color:#fefcf4;
-  background:linear-gradient(180deg,#e7e5da,#f5f4eb 14%,#eeede5);
+  background:linear-gradient(180deg,#ead3a1,var(--paper) 14%,#efdbb0);
   transform-origin:center bottom;
 }
-.envelope-ornament{
+.envelope-leaf::after{
+  content:"";
   position:absolute;
-  inset:.35rem auto auto .35rem;
-  width:43%;
-  height:auto;
+  inset:.3rem;
+  border:1px solid var(--rule);
 }
-.envelope-leaf-bottom .envelope-ornament{inset:auto .35rem .35rem auto}
 .envelope-seal{
   display:grid;
   place-items:center;
