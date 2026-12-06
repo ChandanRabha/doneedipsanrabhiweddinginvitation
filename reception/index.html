@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sanrabhi &amp; Doneedip | Wedding Reception Invitation</title>
+  <title>Sanrabhi &amp; Doneedip | Wedding and Reception Invitation</title>
   <meta name="description"
-    content="Join Sanrabhi Daimari and Doneedip Narzary for their wedding reception on 5 January 2027 in Kahibari, Udalguri.">
-  <meta name="theme-color" content="#322417">
-  <meta property="og:title" content="Sanrabhi &amp; Doneedip | Wedding Reception Invitation">
-  <meta property="og:description" content="5 January 2027 · 12:00 PM to 6:00 PM · Kahibari, Udalguri">
+    content="Join Sanrabhi Daimari and Doneedip Narzary for their wedding and reception on 5 January 2027 in Kahibari, Udalguri.">
+  <meta name="theme-color" content="#492932">
+  <meta property="og:title" content="Sanrabhi &amp; Doneedip | Wedding and Reception Invitation">
+  <meta property="og:description" content="5 January 2027 · Wedding at 11:00 AM, reception at 12:00 PM · Kahibari, Udalguri">
   <meta property="og:image"
     content="https://johny-cherie-wedding-invitation.changrabha-rab26274.chatgpt.site/assets/couple-portrait.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,35 @@
     rel="stylesheet">
   <link rel="stylesheet" href="../assets/card.css?v=seal-caption">
   <style>
-    #celebrations { grid-template-columns: minmax(0, 1fr); }
+    :root {
+      --paper: #fff6ef;
+      --walnut: #492932;
+      --ink: #402b2d;
+      --rule: #b77d80;
+      --gold-ink: #793e48;
+    }
+
+    body {
+      background: radial-gradient(ellipse at 50% 26%, #92636e, var(--walnut) 80%) fixed;
+    }
+
+    .invitation {
+      background:
+        radial-gradient(ellipse at top left, #dda5ac55, transparent 45%),
+        radial-gradient(ellipse at bottom right, #dda5ac66, transparent 45%),
+        var(--paper);
+    }
+
+    .envelope-back { background: #dcb5b6; }
+    .envelope-leaf-top {
+      background: linear-gradient(175deg, #e9c9c9, var(--paper) 90%, #dcb5b6);
+    }
+    .envelope-leaf-bottom {
+      background: linear-gradient(180deg, #e0babc, var(--paper) 14%, #e9c9c9);
+    }
+    .envelope-trigger span { background: var(--walnut); border-color: #dcb5b6; }
+    .envelope-trigger:is(:hover, :focus-visible) span { background: var(--gold-ink); }
+
     #rsvp { border-top: 0; }
 
     .note-frame {
@@ -84,9 +112,21 @@
           <section class="welcome" aria-label="About the groom">
             <p class="invitation-copy">Son of Dr. Pradip Narzary and Mrs. Jyotika Narzary<br>of Dangshibari, Chirang</p>
           </section>
-          <section class="celebrations" id="celebrations" aria-labelledby="reception-heading">
-            <article class="event">
-              <h2 id="reception-heading">WEDDING RECEPTION</h2>
+          <section class="celebrations" id="celebrations" aria-label="Wedding celebrations">
+            <article class="event" aria-labelledby="ceremony-heading">
+              <h2 id="ceremony-heading">WEDDING CEREMONY</h2>
+              <p class="eyebrow">TUESDAY</p>
+              <p><time datetime="2027-01-05T11:00:00+05:30"><span class="event-date">05</span>JAN 2027<br>
+                  AT 11:00 AM</time></p>
+              <address>KAHIBARI BAPTIST CHURCH,<br>UDALGURI</address>
+              <a class="button outline" href="https://maps.app.goo.gl/j2CQqMy17juEcuG76" target="_blank"
+                rel="noopener noreferrer">
+                <img class="qr" src="../assets/ceremony-qr.png" width="202" height="203" loading="lazy" alt="">
+                <span>WEDDING LOCATION</span>
+              </a>
+            </article>
+            <article class="event" aria-labelledby="reception-heading">
+              <h2 id="reception-heading">FOLLOWED BY RECEPTION</h2>
               <p class="eyebrow">TUESDAY</p>
               <p><time datetime="2027-01-05"><span class="event-date">05</span>JAN 2027</time><br>
                 <time datetime="2027-01-05T12:00:00+05:30">12:00 PM</time> to
